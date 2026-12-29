@@ -1,0 +1,298 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public or scoped athlete profile stored in Firestore without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24, "pattern": "^[a-z0-9_]{3,24}$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "photoURL": { "type": "string", "maxLength": 48000, "description": "HTTPS/local path, preset ID, or compact JPEG data URL (new uploads capped at 18KB to minimize write units)." },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended"] },
+        "privacyProfile": { "type": "string", "enum": ["public", "friends", "private"] },
+        "privacyActivity": { "type": "string", "enum": ["public", "friends", "private"] },
+        "ageGroup": { "type": "string", "enum": ["adult", "youth"] },
+        "preferredLang": { "type": "string", "enum": ["ru", "en", "tg"] },
+        "preferredTheme": { "type": "string", "enum": ["winter", "sakura", "sunset", "light", "classic"], "description": "Optional per-account visual atmosphere theme." },
+        "teamId": { "type": "string", "maxLength": 128 },
+        "totalSessions": { "type": "integer" },
+        "verifiedReps": { "type": "integer" },
+        "manualReps": { "type": "integer" },
+        "isPremium": { "type": "boolean" },
+        "premiumExpiresAt": { "type": ["string", "null"], "maxLength": 64 },
+        "unlockedWorkouts": { "type": "array", "description": "Bounded list of unlocked workout IDs (max 50)." },
+        "equippedCollectible": { "type": ["string", "null"], "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "displayName", "accountStatus", "privacyProfile", "privacyActivity", "ageGroup", "preferredLang", "totalSessions", "verifiedReps", "manualReps", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document owned strictly by the user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 254 },
+        "emailVerified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "emailVerified", "createdAt", "updatedAt"]
+    },
+    "UsernameClaim": {
+      "title": "UsernameClaim",
+      "description": "Unique username registry mapping lowercase handle to uid.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24, "pattern": "^[a-z0-9_]{3,24}$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "createdAt"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Friend invitation between two authenticated users.",
+      "type": "object",
+      "properties": {
+        "fromUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fromUsername": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "fromDisplayName": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUid", "toUid", "fromUsername", "fromDisplayName", "status", "createdAt", "updatedAt"]
+    },
+    "Friendship": {
+      "title": "Friendship",
+      "description": "Confirmed bidirectional friendship record.",
+      "type": "object",
+      "properties": {
+        "userA": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userB": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userAUsername": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "userBUsername": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userA", "userB", "userAUsername", "userBUsername", "createdAt"]
+    },
+    "Team": {
+      "title": "Team",
+      "description": "Athletic team created by authenticated athletes.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "tag": { "type": "string", "minLength": 2, "maxLength": 6, "pattern": "^[A-Z0-9]{2,6}$" },
+        "description": { "type": "string", "maxLength": 240 },
+        "photoURL": { "type": "string", "maxLength": 48000, "description": "Optional team emblem preset ID or compact JPEG data URL." },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberCount": { "type": "integer" },
+        "isOpen": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "tag", "description", "ownerUid", "memberCount", "isOpen", "createdAt", "updatedAt"]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "Membership record linking an athlete to a team.",
+      "type": "object",
+      "properties": {
+        "teamId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "role": { "type": "string", "enum": ["owner", "member"] },
+        "teamIsOpen": { "type": "boolean" },
+        "teamOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teamId", "uid", "username", "displayName", "role", "teamIsOpen", "teamOwnerUid", "joinedAt"]
+    },
+    "Match": {
+      "title": "Match",
+      "description": "Competitive match summary record (outcomes locked against client tampering).",
+      "type": "object",
+      "properties": {
+        "exercise": { "type": "string", "enum": ["pushups", "squats", "situps", "planks", "pullups"] },
+        "format": { "type": "string", "enum": ["sprint_60", "endurance_120", "target_30"] },
+        "mode": { "type": "string", "enum": ["ranked", "private"] },
+        "status": { "type": "string", "enum": ["waiting", "ready_check", "countdown", "active", "completed", "cancelled"] },
+        "player1Uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "player2Uid": { "type": "string", "maxLength": 128 },
+        "winnerUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["exercise", "format", "mode", "status", "player1Uid", "createdAt", "updatedAt"]
+    },
+    "MatchParticipant": {
+      "title": "MatchParticipant",
+      "description": "Participant state for a competitive match.",
+      "type": "object",
+      "properties": {
+        "matchId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "verifiedReps": { "type": "integer" },
+        "ready": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["matchId", "uid", "verifiedReps", "ready", "updatedAt"]
+    },
+    "TrainingSession": {
+      "title": "TrainingSession",
+      "description": "Single workout session logged via camera pose verification or manual entry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "exercise": { "type": "string", "enum": ["pushups", "squats", "situps", "planks", "pullups"] },
+        "mode": { "type": "string", "enum": ["camera_verified", "manual"] },
+        "verified": { "type": "boolean" },
+        "reps": { "type": "integer" },
+        "durationSec": { "type": "integer" },
+        "avgFormScore": { "type": "integer" },
+        "notes": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "exercise", "mode", "verified", "reps", "durationSec", "avgFormScore", "createdAt"]
+    },
+    "ExerciseRecord": {
+      "title": "ExerciseRecord",
+      "description": "Per-user aggregated personal bests for a specific exercise.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "exercise": { "type": "string", "enum": ["pushups", "squats", "situps", "planks", "pullups"] },
+        "bestVerifiedReps": { "type": "integer" },
+        "bestDurationSec": { "type": "integer" },
+        "totalVerifiedReps": { "type": "integer" },
+        "totalManualReps": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "exercise", "bestVerifiedReps", "bestDurationSec", "totalVerifiedReps", "totalManualReps", "updatedAt"]
+    },
+    "CompetitiveRating": {
+      "title": "CompetitiveRating",
+      "description": "Athlete rating state; initialized to 1000 Bronze and locked from client rating tampering.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "isPublic": { "type": "boolean" },
+        "rating": { "type": "integer" },
+        "league": { "type": "string", "enum": ["Bronze", "Silver", "Gold", "Platinum", "Diamond", "Master", "Legend"] },
+        "wins": { "type": "integer" },
+        "losses": { "type": "integer" },
+        "draws": { "type": "integer" },
+        "matchesPlayed": { "type": "integer" },
+        "peakRating": { "type": "integer" },
+        "seasonId": { "type": "string", "maxLength": 32 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "displayName", "isPublic", "rating", "league", "wins", "losses", "draws", "matchesPlayed", "peakRating", "seasonId", "updatedAt"]
+    },
+    "LeaderboardSnapshot": {
+      "title": "LeaderboardSnapshot",
+      "description": "Read-only competitive leaderboard snapshot.",
+      "type": "object",
+      "properties": {
+        "scope": { "type": "string", "enum": ["global", "weekly"] },
+        "seasonId": { "type": "string", "maxLength": 32 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["scope", "seasonId", "updatedAt"]
+    },
+    "Challenge": {
+      "title": "Challenge",
+      "description": "Safe daily, weekly, community, or team athletic challenge.",
+      "type": "object",
+      "properties": {
+        "titleKey": { "type": "string", "maxLength": 64 },
+        "scope": { "type": "string", "enum": ["daily", "weekly", "community", "team"] },
+        "exercise": { "type": "string", "enum": ["pushups", "squats", "situps", "planks", "pullups"] },
+        "targetReps": { "type": "integer" },
+        "dailySafeCap": { "type": "integer" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["titleKey", "scope", "exercise", "targetReps", "dailySafeCap", "active"]
+    },
+    "ChallengeProgress": {
+      "title": "ChallengeProgress",
+      "description": "Individual athlete progress toward a safe challenge.",
+      "type": "object",
+      "properties": {
+        "challengeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "progressReps": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["challengeId", "uid", "progressReps", "completed", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Real event-driven notification for friend requests, matches, ranks, or challenges.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["friend_request", "match_invite", "match_accepted", "match_completed", "rank_changed", "team_invite", "challenge_completed", "level_up", "collectible_unlocked"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "refId": { "type": "string", "maxLength": 128 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "type", "title", "body", "read", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Fair-play or safety report submitted by an athlete.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "enum": ["suspicious_reps", "harassment", "impersonation", "other"] },
+        "details": { "type": "string", "minLength": 4, "maxLength": 400 },
+        "status": { "type": "string", "enum": ["open", "reviewed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUid", "targetUid", "reason", "details", "status", "createdAt"]
+    },
+    "Block": {
+      "title": "Block",
+      "description": "User block record preventing social interaction.",
+      "type": "object",
+      "properties": {
+        "blockerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "blockedUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["blockerUid", "blockedUid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "UserProfile", "description": "Athlete profile without PII." },
+    "/users/{userId}/private/{docId}": { "schema": "UserPrivateInfo", "description": "Isolated PII document." },
+    "/usernames/{username}": { "schema": "UsernameClaim", "description": "Unique username registry." },
+    "/friendRequests/{requestId}": { "schema": "FriendRequest", "description": "Pending and resolved friend invitations." },
+    "/friendships/{friendshipId}": { "schema": "Friendship", "description": "Active friendships." },
+    "/teams/{teamId}": { "schema": "Team", "description": "Athletic teams." },
+    "/teamMembers/{memberId}": { "schema": "TeamMember", "description": "Team membership records." },
+    "/matches/{matchId}": { "schema": "Match", "description": "Match records." },
+    "/matchParticipants/{participantId}": { "schema": "MatchParticipant", "description": "Match participant records." },
+    "/trainingSessions/{sessionId}": { "schema": "TrainingSession", "description": "Logged training sessions." },
+    "/exerciseRecords/{recordId}": { "schema": "ExerciseRecord", "description": "Personal exercise bests." },
+    "/competitiveRatings/{userId}": { "schema": "CompetitiveRating", "description": "Athlete competitive ratings." },
+    "/leaderboardSnapshots/{snapshotId}": { "schema": "LeaderboardSnapshot", "description": "Leaderboard snapshots." },
+    "/challenges/{challengeId}": { "schema": "Challenge", "description": "Safe challenges." },
+    "/challengeProgress/{progressId}": { "schema": "ChallengeProgress", "description": "Challenge progress per user." },
+    "/notifications/{notificationId}": { "schema": "Notification", "description": "User notifications." },
+    "/reports/{reportId}": { "schema": "Report", "description": "Fair play and safety reports." },
+    "/blocks/{blockId}": { "schema": "Block", "description": "Blocked user relationships." }
+  }
+}

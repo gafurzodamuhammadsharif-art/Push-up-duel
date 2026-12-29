@@ -1,0 +1,6 @@
+{
+  "name": "REP LEGENDS",
+  "description": "Real people, real competition, real results. Competitive fitness platform with camera-verified exercise recognition, live 1v1 multiplayer arena, and sports rankings.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

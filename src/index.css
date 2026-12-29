@@ -1,0 +1,274 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Barlow Condensed', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #0A0D12;
+    color: #F3F5F8;
+    color-scheme: dark;
+  }
+
+  html.light {
+    background-color: #F2F5F9;
+    color: #0F172A;
+    color-scheme: light;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.015em;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* =========================================================
+   DAYLIGHT LIGHT MODE (scoped surface & text adaptations)
+   Primary colored CTAs, photo overlays, camera HUD, and
+   .theme-preserve-dark regions remain untouched for crisp contrast.
+   ========================================================= */
+html[data-theme="light"] body {
+  background-color: #F2F5F9;
+  color: #0F172A;
+}
+
+/* Main dark card / recessed surface backgrounds -> crisp daylight porcelain */
+html[data-theme="light"] [class*="bg-[#121722]"]:not(.theme-preserve-dark):not(.theme-preserve-dark *),
+html[data-theme="light"] [class*="bg-[#141822]"]:not(.theme-preserve-dark):not(.theme-preserve-dark *),
+html[data-theme="light"] [class*="bg-[#0D111A]"]:not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  background-color: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.04);
+}
+
+html[data-theme="light"] [class*="bg-[#0E131D]"]:not(.theme-preserve-dark):not(.theme-preserve-dark *),
+html[data-theme="light"] [class*="bg-[#0A0D12]"]:not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  background-color: #EDF2F7;
+}
+
+html[data-theme="light"] [class*="bg-gradient-to-br"][class*="from-[#171B26]"]:not(.theme-preserve-dark),
+html[data-theme="light"] [class*="bg-gradient-to-br"][class*="from-[#1B1715]"]:not(.theme-preserve-dark),
+html[data-theme="light"] [class*="bg-gradient-to-br"][class*="from-[#131B29]"]:not(.theme-preserve-dark),
+html[data-theme="light"] [class*="bg-gradient-to-br"][class*="from-[#201322]"]:not(.theme-preserve-dark),
+html[data-theme="light"] [class*="bg-gradient-to-br"][class*="from-[#241610]"]:not(.theme-preserve-dark) {
+  background-image: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+}
+
+html[data-theme="light"] [class*="bg-white/[0.04]"]:not(.theme-preserve-dark):not(.theme-preserve-dark *),
+html[data-theme="light"] [class*="bg-white/[0.06]"]:not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  background-color: rgba(15, 23, 42, 0.05);
+}
+
+/* Soft tinted pill / active surfaces */
+html[data-theme="light"] [class*="bg-[#0F231C]"]:not(.theme-preserve-dark),
+html[data-theme="light"] [class*="bg-[#0F2A22]"]:not(.theme-preserve-dark) {
+  background-color: #ECFDF5;
+}
+
+html[data-theme="light"] [class*="bg-[#1A140B]"]:not(.theme-preserve-dark) {
+  background-color: #FFFBEB;
+}
+
+/* Subtle hairlines & dividers */
+html[data-theme="light"] [class*="border-white/"]:not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] [class*="divide-white/"]:not(.theme-preserve-dark) > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+/* Primary & muted typography (preserve text-white inside colored CTAs & dark overlays) */
+html[data-theme="light"] .text-white:not(.theme-preserve-dark):not(.theme-preserve-dark *):not([class*="bg-[#0F172A]"]):not([class*="bg-[#1E293B]"]):not([class*="bg-[#10B981]"]):not([class*="bg-[#059669]"]):not([class*="bg-[#0284C7]"]):not([class*="bg-[#F59E0B]"]):not([class*="bg-[#D97706]"]):not([class*="bg-[#FB7185]"]):not([class*="bg-[#F43F5E]"]):not([class*="bg-emerald-"]):not([class*="bg-sky-"]):not([class*="bg-amber-"]):not([class*="bg-red-"]):not([class*="bg-black"]):not([class*="bg-slate-9"]) {
+  color: #0F172A;
+}
+
+html[data-theme="light"] [class*="text-[#F3F5F8]"]:not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  color: #0F172A;
+}
+
+html[data-theme="light"] [class*="text-[#CBD5E1]"]:not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  color: #334155;
+}
+
+html[data-theme="light"] [class*="text-[#94A3B8]"]:not(.theme-preserve-dark):not(.theme-preserve-dark *),
+html[data-theme="light"] [class*="text-[#8F96A8]"]:not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  color: #475569;
+}
+
+html[data-theme="light"] [class*="text-[#64748B]"]:not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  color: #64748B;
+}
+
+/* Slightly deepen accent & status text on light backgrounds for WCAG AA readability */
+html[data-theme="light"] [class*="text-[#34D399]"]:not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  color: #047857;
+}
+
+html[data-theme="light"] [class*="text-[#38BDF8]"]:not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  color: #0369A1;
+}
+
+html[data-theme="light"] [class*="text-[#FBBF24]"]:not(.theme-preserve-dark):not(.theme-preserve-dark *),
+html[data-theme="light"] [class*="text-amber-300"]:not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  color: #B45309;
+}
+
+html[data-theme="light"] [class*="text-[#FDE68A]"]:not(.theme-preserve-dark):not(.theme-preserve-dark *),
+html[data-theme="light"] [class*="text-amber-100"]:not(.theme-preserve-dark):not(.theme-preserve-dark *),
+html[data-theme="light"] [class*="text-amber-200"]:not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  color: #92400E;
+}
+
+html[data-theme="light"] [class*="text-red-300"]:not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  color: #B91C1C;
+}
+
+html[data-theme="light"] [class*="bg-red-950/"]:not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  background-color: #FEF2F2;
+}
+
+html[data-theme="light"] [class*="text-[#C084FC]"]:not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  color: #7E22CE;
+}
+
+html[data-theme="light"] input:not(.theme-preserve-dark),
+html[data-theme="light"] select:not(.theme-preserve-dark),
+html[data-theme="light"] textarea:not(.theme-preserve-dark) {
+  background-color: #FFFFFF;
+  border-color: rgba(15, 23, 42, 0.16);
+  color: #0F172A;
+}
+
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder {
+  color: #94A3B8;
+}
+
+/* Theme bottom nav and header cleanly */
+html[data-theme="light"] header {
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] nav[aria-label="Mobile navigation"] {
+  background-color: rgba(255, 255, 255, 0.96);
+  border-top-color: rgba(15, 23, 42, 0.08);
+}
+
+/* =========================================================
+   THEME AMBIENT ANIMATIONS
+   ========================================================= */
+@keyframes winter-snow-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--flake-opacity, 0.55);
+  }
+  92% {
+    opacity: var(--flake-opacity, 0.55);
+  }
+  100% {
+    transform: translate3d(var(--flake-drift, 28px), 112vh, 0) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+@keyframes winter-bulb-twinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes sakura-petal-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--flake-opacity, 0.52);
+  }
+  50% {
+    transform: translate3d(calc(var(--flake-drift, 32px) * 0.65), 50vh, 0) rotate(135deg);
+  }
+  90% {
+    opacity: var(--flake-opacity, 0.52);
+  }
+  100% {
+    transform: translate3d(var(--flake-drift, 32px), 110vh, 0) rotate(290deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sunset-ember-rise {
+  0% {
+    transform: translate3d(0, 6vh, 0) scale(0.75);
+    opacity: 0;
+  }
+  14% {
+    opacity: var(--flake-opacity, 0.6);
+  }
+  80% {
+    opacity: var(--flake-opacity, 0.45);
+  }
+  100% {
+    transform: translate3d(var(--flake-drift, 24px), -108vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.winter-flake {
+  animation-name: winter-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.sakura-petal {
+  animation-name: sakura-petal-fall;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.sunset-ember {
+  animation-name: sunset-ember-rise;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.winter-bulb {
+  animation-name: winter-bulb-twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
